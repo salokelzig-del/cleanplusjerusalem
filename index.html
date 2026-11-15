@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Plus</title>
+<meta name="description" content="Clean Plus · קלין פלוס: home cleaning in Jerusalem. Weekly from ₪170, one-time and deep cleaning with 1 or 2 cleaners. Book on WhatsApp 058-713-0664.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout idea: white and airy, one column of decisions: choose a price, add your details, send on WhatsApp. Logo blue for actions, a single gold star. */
+:root {
+  --bg: #FFFFFF;
+  --tint: #F5F8FE;
+  --ink: #172140;
+  --soft: #5A6482;
+  --line: #E3E8F3;
+  --blue: #2563EB;
+  --blue-ink: #FFFFFF;
+  --blue-soft: #EAF0FD;
+  --gold: #F59E0B;
+  --gold-ink: #3A2400;
+  --wa: #1FA855;
+  --bubble: #E3F8D3;
+  --bubble-ink: #12281A;
+  --display: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+/* Always light, even when the viewer's app is in dark mode. */
+:root, :root[data-theme="dark"] { color-scheme: light; }
+html { background: #FFFFFF; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.12; text-wrap: balance; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--blue); }
+svg { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+[lang="he"] { font-family: var(--display); direction: rtl; unicode-bidi: isolate; }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 1rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s ease, filter .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn svg { width: 21px; height: 21px; flex: none; }
+.btn-blue { background: var(--blue); color: var(--blue-ink); }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-line:hover { border-color: var(--blue); color: var(--blue); }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.logo svg.mark { width: 50px; height: 44px; flex: none; }
+.logo .w { display: flex; flex-direction: column; line-height: 1.05; }
+.logo b { font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: #1E293B; }
+.logo small { font-size: 0.8rem; color: var(--blue); font-weight: 500; }
+.nav-r { display: flex; align-items: center; gap: 24px; }
+.nav-r a.t { color: var(--soft); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.nav-r a.t:hover { color: var(--ink); }
+.nav-r .btn { min-height: 42px; padding: 0 18px; font-size: 0.93rem; }
+@media (max-width: 800px) { .nav-r a.t { display: none; } }
+@keyframes twinkle { 0% { transform: scale(.3) rotate(-50deg); opacity: 0; } 60% { transform: scale(1.15) rotate(6deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.logo .star { transform-box: fill-box; transform-origin: center; animation: twinkle .9s .2s ease-out both; }
+
+/* hero */
+.hero { padding: 64px 0 56px; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } .hero { padding-top: 40px; } }
+.eyebrow { font-size: 0.85rem; font-weight: 700; color: var(--blue); letter-spacing: 0.06em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.5rem, 6.4vw, 4rem); margin: 14px 0 18px; }
+.hero h1 em { font-style: normal; color: var(--blue); }
+.lead { font-size: 1.18rem; color: var(--soft); max-width: 40ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.ticks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; }
+.ticks li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.ticks svg { width: 22px; height: 22px; flex: none; }
+
+.from { display: grid; gap: 12px; }
+.from a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: var(--ink); background: var(--bg); transition: border-color .15s ease, transform .15s ease; }
+.from a:hover { border-color: var(--blue); transform: translateY(-2px); }
+.from b { font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
+.from span { grid-column: 1; color: var(--soft); font-size: 0.93rem; }
+.from .p { grid-row: 1 / span 2; grid-column: 2; text-align: right; color: var(--soft); font-size: 0.85rem; line-height: 1.2; }
+.from .p strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.6rem; color: var(--blue); font-variant-numeric: tabular-nums; }
+.from a.star-card { position: relative; border-color: var(--blue); box-shadow: 0 18px 40px -28px rgba(35, 82, 200, .55); }
+.from a.star-card::before { content: ""; position: absolute; top: -9px; left: 20px; width: 18px; height: 18px; background: var(--gold); clip-path: polygon(50% 0%, 63% 35%, 100% 37%, 71% 60%, 81% 97%, 50% 76%, 19% 97%, 29% 60%, 0% 37%, 37% 35%); }
+
+/* sections */
+section.block { padding: 72px 0; }
+section.tint { background: var(--tint); }
+.head { max-width: 58ch; margin-bottom: 32px; }
+.head h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); margin-top: 8px; }
+.head p { color: var(--soft); margin-top: 10px; font-size: 1.05rem; }
+.step-tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--blue); font-size: 0.9rem; }
+.step-tag i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--blue); color: var(--blue-ink); display: grid; place-items: center; font-size: 0.85rem; font-family: var(--display); }
+
+/* price cards */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+@media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 24px; padding: 24px 22px 18px; scroll-margin-top: 90px; }
+.card h3 { font-size: 1.45rem; }
+.card .desc { color: var(--soft); font-size: 0.97rem; margin-top: 6px; }
+.card .inc { font-size: 0.9rem; color: var(--soft); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.card .inc b { color: var(--ink); }
+.pt { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.pt th { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); text-align: center; padding: 0 0 6px; }
+.pt th:first-child { text-align: left; }
+.pt td { border-top: 1px solid var(--line); padding: 8px 0; text-align: center; vertical-align: middle; }
+.pt td:first-child { text-align: left; font-weight: 600; line-height: 1.25; }
+.pt td:first-child small { display: block; font-weight: 500; color: var(--soft); font-size: 0.8rem; }
+.price { font: inherit; font-family: var(--display); font-weight: 600; font-size: 1.12rem; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--blue-soft); border: 1.5px solid transparent; border-radius: 12px; min-height: 44px; min-width: 78px; padding: 0 10px; cursor: pointer; transition: background .15s ease, border-color .15s ease; position: relative; }
+.price:hover { border-color: var(--blue); }
+.price[aria-pressed="true"] { background: var(--blue); color: var(--blue-ink); }
+.price .pop { position: absolute; top: -9px; right: -6px; width: 18px; height: 18px; background: var(--gold); clip-path: polygon(50% 0%, 63% 35%, 100% 37%, 71% 60%, 81% 97%, 50% 76%, 19% 97%, 29% 60%, 0% 37%, 37% 35%); }
+.legend { margin-top: 10px; font-size: 0.82rem; color: var(--soft); display: flex; align-items: center; gap: 6px; }
+.legend i { width: 13px; height: 13px; background: var(--gold); clip-path: polygon(50% 0%, 63% 35%, 100% 37%, 71% 60%, 81% 97%, 50% 76%, 19% 97%, 29% 60%, 0% 37%, 37% 35%); display: inline-block; }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+@media (max-width: 760px) { .extras { grid-template-columns: 1fr; } }
+.extra { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; }
+.extra b { display: block; font-size: 1.02rem; }
+.extra p { color: var(--soft); font-size: 0.94rem; margin-top: 4px; }
+
+/* booking */
+.book { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .book { grid-template-columns: 1fr; } }
+.chosen { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; background: var(--blue); color: var(--blue-ink); border-radius: 22px; padding: 20px 24px; }
+.chosen small { display: block; opacity: .8; font-size: 0.85rem; font-weight: 600; }
+.chosen b { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.25; display: block; }
+.chosen .tot { font-family: var(--display); font-weight: 600; font-size: 2.1rem; font-variant-numeric: tabular-nums; line-height: 1; }
+.chosen a { color: inherit; font-weight: 700; font-size: 0.9rem; }
+.form { display: grid; gap: 14px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 440px) { .row2 { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field label { font-size: 0.85rem; font-weight: 700; color: var(--soft); }
+.field input, .field select { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; height: 50px; padding: 0 14px; width: 100%; min-width: 0; }
+.field input:focus, .field select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.add { display: flex; gap: 12px; align-items: flex-start; border: 1.5px dashed var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; background: var(--bg); }
+.add input { width: 21px; height: 21px; margin: 2px 0 0; accent-color: var(--blue); flex: none; }
+.add b { display: block; }
+.add span { color: var(--soft); font-size: 0.9rem; }
+.add:has(input:checked) { border-style: solid; border-color: var(--blue); background: var(--blue-soft); }
+.send { display: grid; gap: 12px; }
+.chat { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: grid; gap: 8px; }
+.chat small { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+.bubble { justify-self: end; background: var(--bubble); color: var(--bubble-ink); border-radius: 16px 16px 4px 16px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.bubble .ph { opacity: .5; }
+.send .btn { width: 100%; }
+.fine { font-size: 0.84rem; color: var(--soft); text-align: center; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 22px; } }
+.st { display: grid; gap: 6px; }
+.st .n { font-family: var(--display); font-weight: 600; font-size: 2.4rem; color: var(--gold); line-height: 1; font-variant-numeric: tabular-nums; }
+.st h3 { font-size: 1.2rem; }
+.st p { color: var(--soft); font-size: 0.97rem; }
+
+/* faq */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+@media (max-width: 760px) { .faq { grid-template-columns: 1fr; } }
+.qa { padding: 18px 0; border-top: 1px solid var(--line); }
+.qa h3 { font-family: var(--body); font-weight: 700; font-size: 1.02rem; letter-spacing: 0; }
+.qa p { color: var(--soft); font-size: 0.96rem; margin-top: 4px; }
+.respect { margin-top: 22px; color: var(--soft); font-size: 0.93rem; }
+
+/* closing */
+.close { text-align: center; display: grid; justify-items: center; gap: 10px; }
+.close h2 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); }
+.close .phone { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 7vw, 3.2rem); color: var(--blue); text-decoration: none; font-variant-numeric: tabular-nums; }
+.close p { color: var(--soft); }
+.close .btn { margin-top: 8px; }
+
+.lockup { display: grid; justify-items: center; gap: 2px; margin-bottom: 18px; }
+.lockup svg.big { width: 120px; height: 107px; }
+.lockup b { font-family: var(--display); font-weight: 500; font-size: 2rem; color: #1E293B; margin-top: 6px; }
+.lockup > span { font-size: 1.35rem; color: var(--blue); }
+.lockup small { color: var(--soft); font-size: 0.9rem; margin-top: 6px; }
+footer { border-top: 1px solid var(--line); padding: 36px 0 96px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 22px; }
+.foot p { color: var(--soft); font-size: 0.93rem; margin-top: 8px; max-width: 38ch; }
+.foot-links { display: grid; gap: 8px; font-size: 0.95rem; }
+.foot-links a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.foot-links a:hover { color: var(--blue); }
+.copy { margin-top: 22px; font-size: 0.84rem; color: var(--soft); }
+
+.wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); display: grid; place-items: center; box-shadow: 0 12px 28px -8px rgba(31, 168, 85, .55); }
+.wa-float svg { width: 30px; height: 30px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="#fff" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.42 1.3-1.95 1.35-.5.05-.97.23-3.27-.68-2.77-1.09-4.53-3.93-4.67-4.11-.13-.18-1.1-1.47-1.1-2.8 0-1.33.7-1.99.95-2.26.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.23.54.77 1.87.84 2 .07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.55.16.27.7 1.16 1.51 1.88 1.04.93 1.91 1.21 2.18 1.35.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.33Z"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--blue-soft)"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Clean Plus, back to top">
+      <svg class="mark" viewBox="-45 -46 99 88" aria-hidden="true"><path d="M -36,3 L 0,-29 L 36,3" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-27" y="3" width="54" height="34" rx="4" fill="#2563EB"/><rect x="-7" y="15" width="14" height="22" rx="2" fill="#FFFFFF"/><g transform="translate(37,-30)"><path class="star" d="M0,-13 L3,-3 L13,0 L3,3 L0,13 L-3,3 L-13,0 L-3,-3 Z" fill="#F59E0B"/></g><circle cx="-38" cy="-14" r="2.5" fill="#F59E0B"/></svg>
+      <span class="w"><b>Clean Plus</b><small lang="he">קלין פלוס</small></span>
+    </a>
+    <div class="nav-r">
+      <a class="t" href="#prices">Prices</a>
+      <a class="t" href="#how">How it works</a>
+      <a class="t" href="#faq">Good to know</a>
+      <a class="btn btn-wa" href="https://wa.me/972587130664" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Home cleaning in Jerusalem</p>
+      <h1>Home cleaning, <em>your way.</em></h1>
+      <p class="lead">Experienced cleaners for your home, once or every week. Choose a price, send us one message, and we confirm in less than 2 hours.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="#prices">See prices</a>
+        <a class="btn btn-line" href="https://wa.me/972587130664" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+      <ul class="ticks">
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>The same cleaner every week</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg>Pay after: cash, Bit, transfer or Zelle</li>
+        <li><svg aria-hidden="true"><use href="#tick"/></svg><span>English · <span lang="he">עברית</span> · Español</span></li>
+      </ul>
+    </div>
+    <div class="from" aria-label="Services and starting prices">
+      <a class="star-card" href="#weekly"><b>Weekly cleaning</b><span>Same cleaner, your day and time</span><span class="p">from<strong>₪170</strong></span></a>
+      <a href="#onetime"><b>One-time cleaning</b><span>Before Shabbat, holidays or guests</span><span class="p">from<strong>₪180</strong></span></a>
+      <a href="#deep"><b>Deep cleaning</b><span>Top to bottom, move-in and move-out</span><span class="p">from<strong>₪210</strong></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block tint" id="prices">
+    <div class="wrap">
+      <div class="head">
+        <span class="step-tag"><i>1</i>Choose your cleaning</span>
+        <h2>Prices per visit</h2>
+        <p>Tap a price to choose it. Two cleaners do the same hours together, for bigger homes or a faster clean.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card" id="weekly">
+          <h3>Weekly cleaning</h3>
+          <p class="desc">The same cleaner comes every week, on the day and time you choose.</p>
+          <table class="pt">
+            <thead><tr><th scope="col">Hours</th><th scope="col">1 cleaner</th></tr></thead>
+            <tbody data-type="weekly"></tbody>
+          </table>
+          <p class="legend"><i aria-hidden="true"></i>Most chosen</p>
+          <p class="inc"><b>Includes:</b> kitchen, bathrooms, dusting, tidying and floors.</p>
+        </article>
+
+        <article class="card" id="onetime">
+          <h3>One-time cleaning</h3>
+          <p class="desc">A full clean once, for your apartment or house.</p>
+          <table class="pt">
+            <thead><tr><th scope="col">Hours</th><th scope="col">1 cleaner</th><th scope="col">2 cleaners</th></tr></thead>
+            <tbody data-type="regular"></tbody>
+          </table>
+          <p class="inc"><b>Includes:</b> kitchen counters and stovetop, bathrooms, dusting and floors.</p>
+        </article>
+
+        <article class="card" id="deep">
+          <h3>Deep cleaning</h3>
+          <p class="desc">Detailed top-to-bottom cleaning. Ideal for move-in and move-out.</p>
+          <table class="pt">
+            <thead><tr><th scope="col">Hours</th><th scope="col">1 cleaner</th><th scope="col">2 cleaners</th></tr></thead>
+            <tbody data-type="deep"></tbody>
+          </table>
+          <p class="inc"><b>Includes:</b> inside cabinets, tiles, limescale, doors, grease and hard-to-reach spots.</p>
+        </article>
+      </div>
+
+      <div class="extras">
+        <div class="extra"><b>Add-on: we bring the supplies · +₪225</b><p>No cleaning supplies at home? Your cleaner brings products, cloths, sponges, mop and gloves. Price per visit.</p></div>
+        <div class="extra"><b>Need something else?</b><p>More hours, a building or stairwell, an office, or several days a week. Write to us on WhatsApp and we'll send you a price.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="book">
+    <div class="wrap">
+      <div class="head">
+        <span class="step-tag"><i>2</i>Send us one message</span>
+        <h2>Book on WhatsApp</h2>
+        <p>Fill in what you know. Your message is written for you, ready to send.</p>
+      </div>
+      <form class="book" id="form" novalidate>
+        <div class="chosen" aria-live="polite">
+          <div><small>Your cleaning</small><b id="c-name">Weekly cleaning · 4 hours · 1 cleaner</b><a href="#prices">Change</a></div>
+          <div class="tot num" id="c-total">₪325</div>
+        </div>
+        <div class="form">
+          <div class="row2">
+            <div class="field"><label for="f-name">Full name</label><input id="f-name" type="text" autocomplete="name" placeholder="Your name"></div>
+            <div class="field"><label for="f-addr">Neighborhood + street</label><input id="f-addr" type="text" autocomplete="street-address" placeholder="e.g. Baka, Derech Beit Lechem"></div>
+          </div>
+          <div class="field"><label for="f-rooms">Apartment size</label>
+            <select id="f-rooms"><option value="">Choose</option><option>Studio / 1–2 rooms</option><option>3 rooms</option><option>4 rooms</option><option>5 rooms</option><option>6+ rooms / house</option></select></div>
+          <div class="row2">
+            <div class="field"><label for="f-date">Preferred day</label><input id="f-date" type="date"></div>
+            <div class="field"><label for="f-time">Preferred time</label>
+              <select id="f-time"><option value="">Choose</option><option>Morning</option><option>Noon</option><option>Afternoon</option><option>Any time</option></select></div>
+          </div>
+          <label class="add" for="f-sup"><input id="f-sup" type="checkbox"><div><b>We bring the supplies · +₪225</b><span>Products, cloths, sponges, mop and gloves.</span></div></label>
+        </div>
+        <div class="send">
+          <div class="chat"><small>Your message</small><div class="bubble" id="bubble"></div></div>
+          <a class="btn btn-wa" id="send" href="https://wa.me/972587130664" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Send on WhatsApp</a>
+          <p class="fine">Opens WhatsApp with your message written. Nothing is sent until you press send.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block tint" id="how">
+    <div class="wrap">
+      <div class="head">
+        <span class="step-tag"><i>3</i>We take it from there</span>
+        <h2>How it works</h2>
+      </div>
+      <div class="steps">
+        <div class="st"><span class="n">01</span><h3>Send one message</h3><p>Your cleaning, address, apartment size, and the day and time you want. You can also send a short video of your home.</p></div>
+        <div class="st"><span class="n">02</span><h3>We confirm in under 2 hours</h3><p>Once the day, time and place are agreed, we send you the details of the cleaner coming to you.</p></div>
+        <div class="st"><span class="n">03</span><h3>Pay after the cleaning</h3><p>Cash, Bit, Israeli bank transfer or Zelle.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="head">
+        <h2>Good to know</h2>
+        <p>We are an agency that connects you with reliable, experienced cleaning staff.</p>
+      </div>
+      <div class="faq">
+        <div class="qa"><h3>Will I know who is coming?</h3><p>Yes. Before the service we send you the details of the cleaner assigned to you.</p></div>
+        <div class="qa"><h3>Are the cleaners experienced?</h3><p>Yes. Our cleaners have worked in homes before and know the job well. Our team includes cleaners from India, Israel, France and Mexico.</p></div>
+        <div class="qa"><h3>Can I cancel or reschedule?</h3><p>Yes, if you let us know at least 2 hours before the service. Late cancellations may have a fee. If we cancel within 3 hours of your service, you get a discount on the next one.</p></div>
+        <div class="qa"><h3>When and how do I pay?</h3><p>After the service is done. Cash, Bit, Israeli bank transfer or Zelle (Zelle has a 2% extra charge).</p></div>
+        <div class="qa"><h3>Do I need to be home?</h3><p>No, as long as the cleaner can get in. If the cleaner can't get into the property, the service may still be charged.</p></div>
+        <div class="qa"><h3>What should I do before the cleaner arrives?</h3><p>Please put away valuables, money and important documents. We are not responsible for damage that was already there.</p></div>
+        <div class="qa"><h3>What if I'm not happy with the cleaning?</h3><p>Tell us and we can come back to fix it at a reduced hourly rate.</p></div>
+        <div class="qa"><h3>When can I reach you?</h3><p>Sunday to Friday on WhatsApp. We are closed on Saturday. We speak English, Hebrew and Spanish.</p></div>
+      </div>
+      <p class="respect">Please treat our staff with respect; we may end the service in case of mistreatment. Full <a href="https://docs.google.com/document/d/102aumczzx2Z1JueFyYRd0xtJFAfj8kPtz_wkKSgc2t0/view" target="_blank" rel="noopener">service policies</a>.</p>
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap close">
+      <div class="lockup"><svg class="mark big" viewBox="-45 -46 99 88" aria-hidden="true"><path d="M -36,3 L 0,-29 L 36,3" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-27" y="3" width="54" height="34" rx="4" fill="#2563EB"/><rect x="-7" y="15" width="14" height="22" rx="2" fill="#FFFFFF"/><g transform="translate(37,-30)"><path class="star" d="M0,-13 L3,-3 L13,0 L3,3 L0,13 L-3,3 L-13,0 L-3,-3 Z" fill="#F59E0B"/></g><circle cx="-38" cy="-14" r="2.5" fill="#F59E0B"/></svg><b>Clean Plus</b><span lang="he">קלין פלוס</span><small>Professional home cleaning in Jerusalem</small></div>
+      <h2>Ready for a clean home?</h2>
+      <p>Message us on WhatsApp, Sunday to Friday</p>
+      <a class="phone" href="https://wa.me/972587130664" target="_blank" rel="noopener">058-713-0664</a>
+      <a class="btn btn-wa" href="https://wa.me/972587130664" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Book on WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top" aria-label="Clean Plus, back to top">
+          <svg class="mark" viewBox="-45 -46 99 88" aria-hidden="true"><path d="M -36,3 L 0,-29 L 36,3" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-27" y="3" width="54" height="34" rx="4" fill="#2563EB"/><rect x="-7" y="15" width="14" height="22" rx="2" fill="#FFFFFF"/><g transform="translate(37,-30)"><path class="star" d="M0,-13 L3,-3 L13,0 L3,3 L0,13 L-3,3 L-13,0 L-3,-3 Z" fill="#F59E0B"/></g><circle cx="-38" cy="-14" r="2.5" fill="#F59E0B"/></svg>
+          <span class="w"><b>Clean Plus</b><small lang="he">קלין פלוס</small></span>
+        </a>
+        <p>Professional home cleaning in Jerusalem. Weekly, one-time and deep cleaning, in English, Hebrew and Spanish.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://wa.me/972587130664" target="_blank" rel="noopener">WhatsApp: 058-713-0664</a>
+        <a href="https://wa.me/c/972587130664" target="_blank" rel="noopener">WhatsApp catalog</a>
+        <a href="https://docs.google.com/document/d/102aumczzx2Z1JueFyYRd0xtJFAfj8kPtz_wkKSgc2t0/view" target="_blank" rel="noopener">Service policies</a>
+        <span style="color:var(--soft)">Sunday–Friday · Closed Saturday</span>
+      </div>
+    </div>
+    <p class="copy">© 2026 Clean Plus · <span lang="he">קלין פלוס</span> · Jerusalem</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/972587130664" target="_blank" rel="noopener" aria-label="Message Clean Plus on WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+
+<script>
+(function () {
+  var PHONE = '972587130664';
+  var SUPPLIES = 225;
+  // Prices from the Clean Plus WhatsApp catalog, per visit
+  var PRICES = {
+    weekly:  { 1: { 2: 170, 3: 250, 4: 325, 5: 400 } },
+    regular: { 1: { 2: 180, 3: 260, 4: 340, 5: 420 }, 2: { 2: 340, 3: 500, 4: 650, 5: 800 } },
+    deep:    { 1: { 2: 210, 3: 300, 4: 390, 5: 480 }, 2: { 2: 400, 3: 580, 4: 760, 5: 940 } }
+  };
+  var LABEL = { weekly: 'Weekly cleaning', regular: 'One-time cleaning', deep: 'Deep cleaning' };
+  var HINT = { 2: 'Studio · 1–2 rooms', 3: '3 rooms', 4: '4 rooms', 5: '5+ rooms · house' };
+  var state = { type: 'weekly', hours: 4, cleaners: 1 };
+  var $ = function (id) { return document.getElementById(id); };
+  function money(n) { return '₪' + n.toLocaleString('en-US'); }
+
+  // build the price tables
+  document.querySelectorAll('tbody[data-type]').forEach(function (tb) {
+    var type = tb.getAttribute('data-type');
+    [2, 3, 4, 5].forEach(function (h) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('td');
+      th.innerHTML = h + ' hours<small>' + HINT[h] + '</small>';
+      tr.appendChild(th);
+      [1, 2].forEach(function (c) {
+        if (!PRICES[type][c]) return;
+        var td = document.createElement('td');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'price';
+        b.dataset.type = type; b.dataset.hours = h; b.dataset.cleaners = c;
+        b.setAttribute('aria-label', LABEL[type] + ', ' + h + ' hours, ' + c + (c === 1 ? ' cleaner, ' : ' cleaners, ') + money(PRICES[type][c][h]));
+        b.textContent = money(PRICES[type][c][h]);
+        if (type === 'weekly' && h === 4) { var s = document.createElement('span'); s.className = 'pop'; s.setAttribute('aria-hidden', 'true'); b.appendChild(s); }
+        b.addEventListener('click', function () {
+          state = { type: type, hours: h, cleaners: c };
+          update();
+          $('book').scrollIntoView({ block: 'start' });
+        });
+        td.appendChild(b);
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  });
+
+  function niceDate(v) {
+    if (!v) return '';
+    var d = new Date(v + 'T12:00:00');
+    return isNaN(d) ? v : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
+  function update() {
+    var base = PRICES[state.type][state.cleaners][state.hours];
+    var sup = $('f-sup').checked;
+    var total = base + (sup ? SUPPLIES : 0);
+    var pkg = LABEL[state.type] + ' · ' + state.hours + ' hours · ' + state.cleaners + (state.cleaners === 1 ? ' cleaner' : ' cleaners');
+    $('c-name').textContent = pkg;
+    $('c-total').textContent = money(total);
+    document.querySelectorAll('.price').forEach(function (b) {
+      var on = b.dataset.type === state.type && +b.dataset.hours === state.hours && +b.dataset.cleaners === state.cleaners;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    var when = [niceDate($('f-date').value), $('f-time').value].filter(Boolean).join(', ');
+    var lines = [
+      ['Name', $('f-name').value.trim()],
+      ['Address', $('f-addr').value.trim()],
+      ['Apartment', $('f-rooms').value],
+      ['Day & time', when]
+    ];
+    var head = "Hi Clean Plus! I'd like to book:\n" + pkg + ' (' + money(base) + ')' + (sup ? '\n+ We bring the supplies (' + money(SUPPLIES) + ')' : '') + '\nTotal: ' + money(total);
+    var filled = lines.filter(function (l) { return l[1]; }).map(function (l) { return l[0] + ': ' + l[1]; });
+    var text = head + (filled.length ? '\n\n' + filled.join('\n') : '');
+    $('send').href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+
+    var bub = $('bubble');
+    bub.textContent = head + '\n';
+    lines.forEach(function (l) {
+      bub.appendChild(document.createTextNode('\n'));
+      if (l[1]) bub.appendChild(document.createTextNode(l[0] + ': ' + l[1]));
+      else { var s = document.createElement('span'); s.className = 'ph'; s.textContent = l[0] + ': …'; bub.appendChild(s); }
+    });
+  }
+
+  ['f-name', 'f-addr', 'f-rooms', 'f-date', 'f-time', 'f-sup'].forEach(function (id) {
+    $(id).addEventListener('input', update); $(id).addEventListener('change', update);
+  });
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); });
+  try { $('f-date').min = new Date().toISOString().slice(0, 10); } catch (e) {}
+  update();
+})();
+</script>
+</body>
+</html>
